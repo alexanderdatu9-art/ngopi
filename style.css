@@ -88,7 +88,6 @@ h3 { font-size: 1rem; }
 #nav::-webkit-scrollbar { display: none; }
 #nav a {
   color: var(--latte); text-decoration: none; padding: 7px 14px; border-radius: 99px; white-space: nowrap;
-  transition: background .15s;
 }
 #nav a:hover { background: rgba(255, 255, 255, .08); color: #fff; }
 #nav a.active { background: var(--caramel); color: var(--espresso); font-weight: 600; }
@@ -191,7 +190,12 @@ td.right, th.right { text-align: right; }
 .toast.ok { background: var(--mocha); }
 .toast.ok::before { content: "☕ "; }
 
-/* ---------- Responsif (HP penjual gerobak) ---------- */
+/* ---------- Responsif ---------- */
+@media (max-width: 1400px) {
+  #nav { order: 3; flex-basis: 100%; }
+  .who { margin-left: auto; }
+}
+/* HP penjual gerobak */
 @media (max-width: 800px) {
   .grid2 { grid-template-columns: 1fr; }
   .topbar { gap: 8px; }
@@ -199,8 +203,20 @@ td.right, th.right { text-align: right; }
   .who { margin-left: auto; }
   main { padding: 12px; }
   input, select, .btn { font-size: 16px; } /* cegah zoom otomatis di iPhone */
+  th, td { padding: 7px 6px; }
+  .in-dist, .in-fisik { width: 64px; }
 }
 @media (max-width: 480px) {
   .row { grid-template-columns: 1fr; }
   .who span { display: none; }
 }
+
+/* input jumlah di tabel gerobak/opname */
+.in-dist, .in-fisik { width: 90px; padding: 7px 8px; }
+
+/* angka selisih */
+.neg { color: var(--danger); font-weight: 700; }
+.pos { color: var(--success); font-weight: 700; }
+
+a { color: var(--caramel-d); font-weight: 600; }
+details summary { margin-bottom: 8px; }
