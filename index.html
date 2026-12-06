@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Kopi Kenangan</title>
+  <meta name="theme-color" content="#2b1a12">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading" class="loading hidden"><div class="spinner"></div></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- HALAMAN LOGIN -->
+  <section id="view-login" class="login-wrap">
+    <form id="form-login" class="card login-card">
+      <h1 class="app-name">Toko</h1>
+      <p class="muted">Seduh semangat, catat penjualan</p>
+      <div id="config-warning" class="alert hidden">
+        API_URL belum diisi. Buka <b>config.js</b> lalu tempel URL Web App Apps Script.
+      </div>
+      <label>Username
+        <input name="username" required autocomplete="username" autocapitalize="none">
+      </label>
+      <label>Password
+        <input name="password" type="password" required autocomplete="current-password">
+      </label>
+      <button class="btn primary block" type="submit">Masuk</button>
+    </form>
+  </section>
+
+  <!-- HALAMAN APLIKASI -->
+  <section id="view-app" class="hidden">
+    <header class="topbar">
+      <div class="brand app-name">Toko</div>
+      <nav id="nav"></nav>
+      <div class="who">
+        <span id="who"></span>
+        <button id="btn-logout" class="btn small" type="button">Keluar</button>
+      </div>
+    </header>
+    <main id="main"></main>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
